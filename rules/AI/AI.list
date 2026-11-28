@@ -1,6 +1,6 @@
 # AI unified routing rules
 # Source: EpochTX/EpochTX/rules/AI
-# Updated: 2026-10-23 (Muse moved to independent agent rules)
+# Updated: 2026-11-15 (Muse and Cloudflare challenge moved to independent Agent rules)
 # International AI services only. Mainland China AI products intentionally excluded.
 # Includes full blackmatrix7 OpenAI compatibility: domains, keyword, IP-CIDR and IP-ASN (shared services may be affected).
 # Bind this ruleset to AI服务 in your proxy client.
@@ -58,7 +58,6 @@ DOMAIN,copilot.cloud.microsoft
 DOMAIN,copilotstudio.microsoft.com
 DOMAIN,designer.microsoft.com
 DOMAIN,sydney.bing.com
-DOMAIN,api.githubcopilot.com
 DOMAIN,copilot-proxy.githubusercontent.com
 DOMAIN,copilot-telemetry.githubusercontent.com
 DOMAIN-SUFFIX,githubcopilot.com

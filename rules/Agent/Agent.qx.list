@@ -1,4 +1,6 @@
 # Independent personal agent routing (Quantumult X)
-# 2026-10-23: Only Muse and Hark; bind to policy Agent.
+# 2026-11-15: Muse, Hark, and shared Cloudflare verification; bind to policy Agent.
+# Do not include generic meta.ai: shared by other Meta AI products.
 host-suffix,muse.ai,Agent
 host-suffix,hark.com,Agent
+host-suffix,challenges.cloudflare.com,Agent
