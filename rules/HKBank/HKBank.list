@@ -5,8 +5,6 @@
 # Scope excludes generic CDN, authentication, analytics, payment and cloud domains.
 # Some global bank domains (e.g. sc.com) are retained for compatibility.
 
-#   unrelated apps through the bank policy.
-
 # ==================== Major / retail banks ====================
 
 # HSBC Hong Kong / 香港汇丰

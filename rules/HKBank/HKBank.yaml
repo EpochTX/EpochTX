@@ -1,15 +1,10 @@
 # Hong Kong banking rules - Mihomo / Clash classical provider
 # Updated: 2026-10-08
 # Mirrors HKBank.list; assign DIRECT in the caller.
+# Matches bank-owned domains and verified bank-specific endpoints.
+# Scope excludes generic CDN, authentication, analytics, payment and cloud domains.
+# Some global bank domains (e.g. sc.com) are retained for compatibility.
 payload:
-  # Hong Kong banking rules (retail and digital banks)
-  # Updated: 2026-10-08
-  # Policy-neutral rule list for Surge / Loon / Shadowrocket.
-  # Matches bank-owned domains and verified bank-specific endpoints.
-  # Scope excludes generic CDN, authentication, analytics, payment and cloud domains.
-  # Some global bank domains (e.g. sc.com) are retained for compatibility.
-
-  #   unrelated apps through the bank policy.
 
   # ==================== Major / retail banks ====================
 

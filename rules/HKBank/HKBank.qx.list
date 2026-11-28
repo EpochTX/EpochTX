@@ -1,14 +1,9 @@
 # Hong Kong banking rules - Quantumult X
 # Updated: 2026-10-08
 # DIRECT policy embedded; force-policy=direct can also be set in [filter_remote].
-# Hong Kong banking rules (retail and digital banks)
-# Updated: 2026-10-08
-# Policy-neutral rule list for Surge / Loon / Shadowrocket.
 # Matches bank-owned domains and verified bank-specific endpoints.
 # Scope excludes generic CDN, authentication, analytics, payment and cloud domains.
 # Some global bank domains (e.g. sc.com) are retained for compatibility.
-
-#   unrelated apps through the bank policy.
 
 # ==================== Major / retail banks ====================
 
