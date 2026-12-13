@@ -34,7 +34,7 @@ Quantumult X `[filter_remote]`：`https://raw.githubusercontent.com/EpochTX/Epoc
 
 ## 范围和原则
 
-- 共 **166 条**规则（原 146 条 + blackmatrix7 OpenAI 缺失的 22 条，扣除已迁移至 `Agent` 的 `muse.ai` 1 条及已被 `DOMAIN-SUFFIX,githubcopilot.com` 覆盖的冗余精确规则 `api.githubcopilot.com` 1 条；保留原 12 类及兼容扩展）。包括 OpenAI/ChatGPT/Codex、Claude、Gemini/AI Studio/NotebookLM、Copilot、Grok、Meta AI、Perplexity、Poe、AI.com、Cursor、Windsurf、Hugging Face、OpenRouter、Midjourney、Runway、Suno、ElevenLabs 等国际服务。
+- 共 **169 条**规则（原 146 条 + blackmatrix7 OpenAI 缺失的 22 条，新增 ChatGPT Dots / 网站托管相关域名 3 条，扣除已迁移至 `Agent` 的 `muse.ai` 1 条及已被 `DOMAIN-SUFFIX,githubcopilot.com` 覆盖的冗余精确规则 `api.githubcopilot.com` 1 条；保留原 12 类及兼容扩展）。包括 OpenAI/ChatGPT/Codex、Claude、Gemini/AI Studio/NotebookLM、Copilot、Grok、Meta AI、Perplexity、Poe、AI.com、Cursor、Windsurf、Hugging Face、OpenRouter、Midjourney、Runway、Suno、ElevenLabs 等国际服务。
 - 涵盖 ChatGPT 的静态和图片附件域名 `oaistatic.com`、`oaiusercontent.com`、`cdn.openaimerge.com`，以及其它已知的专属资源域名。主要参考 [OpenAI 网络建议](https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps) 和 [blackmatrix7 OpenAI 规则](https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/Surge/OpenAI/OpenAI.list)，已按用户要求**完整补齐其全部 35 条规则**（主列表已有 13 条，末尾兼容区追加 22 条）。
 - 现在包含精确域名、域名后缀、`DOMAIN-KEYWORD`、`IP-CIDR` 和 `IP-ASN`（IP 类规则均附带 `no-resolve`，避免对未命中的普通域名触发额外 DNS 解析与泄露）。blackmatrix7 原规则包含 `stripe.com`、`auth0.com`、`sentry.io`、`IP-ASN,20473` 等共享平台或大范围 IP 段，**可能使非 AI 服务流量被错误分到 AI服务**。这是完全兼容旧规则的明确代价。
 - **域名规则无法识别 URL 路径**。例如第三方搜索图片链接仍可能由外部图床提供，不一定命中「AI服务」。有些产品的登录、验证码、支付流程依赖共享平台域名，默认仍走其它分流。
