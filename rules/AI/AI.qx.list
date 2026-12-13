@@ -6,6 +6,9 @@
 # OpenAI / ChatGPT / Codex
 host-suffix,openai.com,AI服务
 host-suffix,chatgpt.com,AI服务
+host-suffix,dotmail.com,AI服务
+host-suffix,chatgpt.email,AI服务
+host-suffix,chatgpt.site,AI服务
 host-suffix,oaistatic.com,AI服务
 host-suffix,oaiusercontent.com,AI服务
 host-suffix,oaistatsig.com,AI服务
