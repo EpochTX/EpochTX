@@ -8,6 +8,9 @@
 # OpenAI / ChatGPT / Codex
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,dotmail.com
+DOMAIN-SUFFIX,chatgpt.email
+DOMAIN-SUFFIX,chatgpt.site
 DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,oaiusercontent.com
 DOMAIN-SUFFIX,oaistatsig.com
