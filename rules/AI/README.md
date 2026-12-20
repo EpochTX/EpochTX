@@ -41,13 +41,13 @@ Quantumult X `[filter_remote]`：`https://raw.githubusercontent.com/EpochTX/Epoc
 - 中国大陆 AI 服务（包括 DeepSeek、通义千问、Kimi、豆包、智谱 GLM、MiniMax、腾讯元宝、文心、科大讯飞、Trae、MarsCode、Kling、PixVerse 等）不包含在此规则集中，仍由现有客户端的其它规则及兜底策略处理；**不代表一定直连**。
 - 规则集只决定**往哪个策略组走**，不保证节点带宽、丢包、IP 质量或图片下载速度。排查图片卡顿应查看请求记录中的实际域名、命中规则、出口节点、连接/下载耗时。
 - 服务随时调整域名，不能保证囊括互联网上的全部 AI。已停用的历史业务和未经核实的共享域名不做盲目收录。
-- 已逐条比对旧版「智能助理」的 [blackmatrix7 OpenAI.list（35 条）](https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/Surge/OpenAI/OpenAI.list)：保留其中 34 条（已有 13 条，追加 21 条），主动排除共享 Vultr ASN AS20473。新增兼容规则统一放在文件末尾的 `blackmatrix7` 小节，便于日后审计、回滚。共享的 Cloudflare 验证域名 `challenges.cloudflare.com` 已于 2026-11-15 迁移至 [`../Agent`](../Agent/README.md)。
+- 已逐条比对旧版「智能助理」的 [blackmatrix7 OpenAI.list（35 条）](https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/Surge/OpenAI/OpenAI.list)：保留其中 34 条（已有 13 条，追加 21 条），主动排除共享 Vultr ASN AS20473。新增兼容规则统一放在文件末尾的 `blackmatrix7` 小节，便于日后审计、回滚。共享的 Cloudflare 验证域名 `challenges.cloudflare.com` 曾于 2026-11-15 迁至 `Agent`，已于 2026-12-20 从 `Agent` 移除，避免跨出口 IP 分裂导致人机验证循环。
 - 多平台文件来自相同域名数据，调整时应一起更新，避免不同客户端策略漂移。在仓库根目录执行 `python -m unittest discover -s tests`，检查三个格式一致且未重新引入 AS20473。
 
 ## 优先级
 
 必须放在 Google、Microsoft、游戏平台、国内通用规则及 FINAL/MATCH 之前。原有 `AI服务` 策略组名称保持不变，无需新增节点组。
 
-## Agent 独立策略（2026-10-23 / 2026-11-15）
+## Agent 独立策略（2026-10-23 / 2026-12-20）
 
-已把 `muse.ai` 与共享验证域名 `challenges.cloudflare.com` 从本 AI 综合规则分离至 [`../Agent`](../Agent/README.md)，并为 Hark 收录 `hark.com`；三者统一绑定客户端独立的 `Agent` 策略组。此次 Agent 分离未改变其他 AI 域名与 OpenAI 兼容规则。`meta.ai`、`ai.meta.com` 是 Meta 通用服务，仍保留在 AI 规则，避免误伤非 Muse 流量。
+已把 `muse.ai` 从本 AI 综合规则分离至 [`../Agent`](../Agent/README.md)，并为 Hark 收录 `hark.com`；两者统一绑定客户端独立的 `Agent` 策略组。2026-12-20 起不再在 `Agent` 中全局劫持 `challenges.cloudflare.com`，避免与 `AI服务` / `节点选择` 产生出口 IP 分裂。`meta.ai`、`ai.meta.com` 是 Meta 通用服务，仍保留在 AI 规则，避免误伤非 Muse 流量。

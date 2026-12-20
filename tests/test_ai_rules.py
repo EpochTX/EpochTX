@@ -3,7 +3,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "rules" / "AI"
+AGENT_ROOT = Path(__file__).resolve().parents[1] / "rules" / "Agent"
 FORMATS = ("AI.list", "AI.yaml", "AI.qx.list")
+AGENT_FORMATS = ("Agent.list", "Agent.yaml", "Agent.qx.list")
 QX_TYPES = {
     "host": "DOMAIN",
     "host-suffix": "DOMAIN-SUFFIX",
@@ -15,9 +17,9 @@ QX_TYPES = {
 }
 
 
-def rules(filename):
+def rules(filename, *, base_dir=ROOT, qx_policy="AI服务"):
     result = []
-    for line in (ROOT / filename).read_text(encoding="utf-8").splitlines():
+    for line in (base_dir / filename).read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#") or line == "payload:":
             continue
@@ -27,7 +29,7 @@ def rules(filename):
             line = line[2:]
         fields = [field.strip() for field in line.split(",")]
         if filename.endswith(".qx.list"):
-            if fields[2] != "AI服务":
+            if fields[2] != qx_policy:
                 raise ValueError(f"Unexpected Quantumult X policy: {line}")
             fields[0] = QX_TYPES[fields[0].lower()]
             del fields[2]
@@ -51,6 +53,24 @@ class AIRulesTest(unittest.TestCase):
         for filename in FORMATS[1:]:
             with self.subTest(filename=filename):
                 self.assertEqual(reference, rules(filename))
+
+    def test_agent_excludes_global_cloudflare_challenge_and_formats_match(self):
+        reference = rules(AGENT_FORMATS[0], base_dir=AGENT_ROOT, qx_policy="Agent")
+        self.assertEqual(
+            reference,
+            [("DOMAIN-SUFFIX", "muse.ai"), ("DOMAIN-SUFFIX", "hark.com")],
+        )
+        for filename in AGENT_FORMATS[1:]:
+            with self.subTest(filename=filename):
+                self.assertEqual(
+                    reference,
+                    rules(filename, base_dir=AGENT_ROOT, qx_policy="Agent"),
+                )
+        for filename in FORMATS:
+            with self.subTest(ai_filename=filename):
+                self.assertFalse(
+                    any(len(r) > 1 and r[1] == "challenges.cloudflare.com" for r in rules(filename))
+                )
 
 
 if __name__ == "__main__":

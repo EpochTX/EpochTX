@@ -1,6 +1,5 @@
 # Independent personal agent routing (Surge / Loon / Shadowrocket)
-# 2026-11-15: Muse, Hark, and shared Cloudflare verification; bind to client policy group 'Agent'.
+# 2026-12-20: Muse and Hark only; removed global challenges.cloudflare.com to avoid Turnstile exit-IP mismatch.
 # Do not include generic meta.ai: shared by other Meta AI products.
 DOMAIN-SUFFIX,muse.ai
 DOMAIN-SUFFIX,hark.com
-DOMAIN-SUFFIX,challenges.cloudflare.com
