@@ -1,6 +1,6 @@
 # AI unified routing rules - Quantumult X
 # Bind with force-policy=AI服务 in filter_remote
-# Updated: 2026-11-15 (Muse and Cloudflare challenge moved to independent Agent rules)
+# Updated: 2026-12-20 (excluded shared Vultr ASN AS20473)
 # International AI services only; no mainland China AI products.
 
 # OpenAI / ChatGPT / Codex
@@ -174,7 +174,7 @@ host-suffix,komo.ai,AI服务
 host-suffix,gamma.app,AI服务
 host-suffix,napkin.ai,AI服务
 
-# Complete blackmatrix7 OpenAI 35-rule compatibility; 22 previously missing rules.
+# blackmatrix7 OpenAI compatibility: 34 of 35 rules; 21 added here, excluding shared Vultr ASN AS20473.
 # Source: blackmatrix7/ios_rule_script rule/QuantumultX/OpenAI/OpenAI.list (2025-06-06)
 host,browser-intake-datadoghq.com,AI服务
 host,static.cloudflareinsights.com,AI服务
@@ -197,4 +197,3 @@ host-suffix,turn.livekit.cloud,AI服务
 host-keyword,openai,AI服务
 ip-cidr,24.199.123.28/32,AI服务,no-resolve
 ip-cidr,64.23.132.171/32,AI服务,no-resolve
-ip-asn,20473,AI服务,no-resolve

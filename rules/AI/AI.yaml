@@ -1,8 +1,8 @@
 # AI unified routing rules
 # Source: EpochTX/EpochTX/rules/AI
-# Updated: 2026-11-15 (Muse and Cloudflare challenge moved to independent Agent rules)
+# Updated: 2026-12-20 (excluded shared Vultr ASN AS20473)
 # International AI services only. Mainland China AI products intentionally excluded.
-# Includes full blackmatrix7 OpenAI compatibility: domains, keyword, IP-CIDR and IP-ASN (shared services may be affected).
+# Includes blackmatrix7 OpenAI compatibility domains, keyword and exact IP-CIDR; excludes shared cloud ASNs.
 # Bind this ruleset to AI服务 in your proxy client.
 payload:
 
@@ -177,7 +177,7 @@ payload:
   - DOMAIN-SUFFIX,gamma.app
   - DOMAIN-SUFFIX,napkin.ai
 
-  # Complete blackmatrix7 OpenAI 35-rule compatibility; 22 previously missing rules.
+  # blackmatrix7 OpenAI compatibility: 34 of 35 rules; 21 added here, excluding shared Vultr ASN AS20473.
   # Source: blackmatrix7/ios_rule_script rule/Clash/OpenAI/OpenAI.yaml (2025-06-06)
   - DOMAIN,browser-intake-datadoghq.com
   - DOMAIN,static.cloudflareinsights.com
@@ -200,4 +200,3 @@ payload:
   - DOMAIN-KEYWORD,openai
   - IP-CIDR,24.199.123.28/32,no-resolve
   - IP-CIDR,64.23.132.171/32,no-resolve
-  - IP-ASN,20473,no-resolve
