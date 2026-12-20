@@ -7,9 +7,12 @@
 | 文件 | 软件 | 接入形式 |
 | --- | --- | --- |
 | [HKBank.list](HKBank.list) | Surge / Loon / Shadowrocket | `DOMAIN` / `DOMAIN-SUFFIX` 无策略名的远程规则集 |
-| [HKBank.yaml](HKBank.yaml) | Mihomo / Clash Meta / OpenClash / Stash | `behavior: classical`, `format: yaml` |
+| [HKBank.mrs](HKBank.mrs) / [HKBank.yaml](HKBank.yaml) | Mihomo / Clash Meta / OpenClash / Stash | 优先 `behavior: domain, format: mrs`（亦保留 `classical` YAML 兼容） |
+| [HKBank.srs](HKBank.srs) / [HKBank.json](HKBank.json) | sing-box / NetProxy | 二进制规则集 `format: binary` |
 | [HKBank.qx.list](HKBank.qx.list) | Quantumult X | `host` / `host-suffix`，策略设为 `direct` |
-| [旧版 HKBank.lsr](../HKBank.lsr) | 已部署的历史配置 | 保留旧路径兼容，规则与新目录同步 |
+| [旧版 HKBank.lsr](../HKBank.lsr) | 已部署的历史配置 | 保留旧路径兼容，由 SSOT 自动同步 |
+
+> 本目录由 [`rules/sources/HKBank.txt`](../sources/HKBank.txt) 经 `tools/build_rules.py` 自动编译生成。
 
 原始链接前缀：`https://raw.githubusercontent.com/EpochTX/EpochTX/main/rules/HKBank/`
 
@@ -18,14 +21,14 @@
 - **Surge** 在 `[Rule]` 中：`RULE-SET,https://raw.githubusercontent.com/EpochTX/EpochTX/main/rules/HKBank/HKBank.list,DIRECT`
 - **Loon** 在 `[Remote Rule]` 中：`https://raw.githubusercontent.com/EpochTX/EpochTX/main/rules/HKBank/HKBank.list, policy=DIRECT, tag=HKBank, enabled=true`
 - **Quantumult X** 在 `[filter_remote]` 中：`https://raw.githubusercontent.com/EpochTX/EpochTX/main/rules/HKBank/HKBank.qx.list, tag=HKBank, force-policy=direct, enabled=true`
-- **Mihomo/Clash** 在 `rule-providers:` 中：
+- **Mihomo/Clash** 在 `rule-providers:` 中（推荐纯域名二进制 `.mrs`）：
 ```yaml
   HKBank:
     type: http
-    behavior: classical
-    format: yaml
-    path: ./rulesets/HKBank.yaml
-    url: "https://raw.githubusercontent.com/EpochTX/EpochTX/main/rules/HKBank/HKBank.yaml"
+    behavior: domain
+    format: mrs
+    path: ./rulesets/HKBank.mrs
+    url: "https://raw.githubusercontent.com/EpochTX/EpochTX/main/rules/HKBank/HKBank.mrs"
     interval: 86400
 ```
 并在 `rules:` 靠前位置使用 `- RULE-SET,HKBank,DIRECT`。
@@ -39,4 +42,4 @@
 - 不建议为了让银行网站打开而关闭证书校验或给银行流量启用 HTTPS MITM。
 - 更新整个客户端配置和远程规则后，在请求日志中确认目标域名命中 `HKBank -> DIRECT`；未接入这套规则的客户端则仍按它原本规则执行。
 
-所有格式均由同一套域名数据维护；修改银行名单时应同步更新 4 份规则文件（含兼容旧版）。
+所有格式均由单一事实源 [`rules/sources/HKBank.txt`](../sources/HKBank.txt) 维护；修改银行名单后运行 `python tools/build_rules.py`（或推送触发 CI）即可同步生成全平台格式（含兼容旧版 `HKBank.lsr`）。

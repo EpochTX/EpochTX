@@ -1,0 +1,6 @@
+# Auto-generated from rules/sources/Direct.txt — DO NOT EDIT DIRECTLY.
+# Target: Quantumult X (.qx.list, default policy=direct)
+# Custom direct-routing overrides (Single Source of Truth)
+# Placed before application and generic overseas rules; bind to DIRECT / direct.
+
+host-suffix,trekmail.net,direct

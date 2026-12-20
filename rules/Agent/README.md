@@ -12,7 +12,10 @@
 | 规则文件 | 客户端 | 引入方法 |
 | --- | --- | --- |
 | [Agent.list](Agent.list) | Surge / Loon / Shadowrocket | 作为独立远程规则，绑定到 `Agent` |
-| [Agent.yaml](Agent.yaml) | Mihomo / Clash Meta | `rule-providers` 中作为 classical YAML，优先于 `AI` 匹配 |
+| [Agent.mrs](Agent.mrs) / [Agent.yaml](Agent.yaml) | Mihomo / Clash Meta | 优先 `behavior: domain, format: mrs`（亦保留 `classical` YAML 兼容） |
+| [Agent.srs](Agent.srs) / [Agent.json](Agent.json) | sing-box / NetProxy | 二进制规则集 `format: binary` |
 | [Agent.qx.list](Agent.qx.list) | Quantumult X | `filter_remote` 绑定策略 `Agent` |
+
+> 本目录由 [`rules/sources/Agent.txt`](../sources/Agent.txt) 自动编译生成。
 
 规则使用 `https://raw.githubusercontent.com/EpochTX/EpochTX/main/rules/Agent/` 前缀。优先于泛 AI / Google 规则，以确保 Muse 和 Hark 不被已存在的 AI 规则抢先匹配。选择 `Agent` 组的出口节点不影响其他 `AI服务`。

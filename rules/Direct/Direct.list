@@ -1,0 +1,6 @@
+# Auto-generated from rules/sources/Direct.txt — DO NOT EDIT DIRECTLY.
+# Target: Surge / Loon / Shadowrocket (.list)
+# Custom direct-routing overrides (Single Source of Truth)
+# Placed before application and generic overseas rules; bind to DIRECT / direct.
+
+DOMAIN-SUFFIX,trekmail.net

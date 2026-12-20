@@ -1,15 +1,9 @@
-# HKBank.lsr
-# Legacy compatibility: canonical multi-client variants in rules/HKBank/
-# Hong Kong bank routing rules for Loon
-# Updated: 2026-10-08
-#
-# Scope:
-# - Hong Kong consumer-facing retail banks and digital banks.
-# - Current official bank domains, plus a small number of bank-specific app/support endpoints
-#   cross-checked against maintained HK bank rulesets.
-# - Policy is intentionally omitted. Assign this remote ruleset to your HK-bank/HK policy in Loon.
-# - Generic shared analytics/CDN/cloud-ASN rules are intentionally excluded to avoid routing
-#   unrelated apps through the bank policy.
+# Auto-generated from rules/sources/HKBank.txt — DO NOT EDIT DIRECTLY.
+# Target: Surge / Loon / Shadowrocket (.list)
+# Hong Kong banking rules (Single Source of Truth)
+# Matches bank-owned domains and verified bank-specific endpoints.
+# Scope excludes generic CDN, authentication, analytics, payment and cloud domains.
+# Some global bank domains (e.g. sc.com) are retained for compatibility.
 
 # ==================== Major / retail banks ====================
 

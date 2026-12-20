@@ -1,10 +1,10 @@
-# Hong Kong banking rules - Mihomo / Clash classical provider
-# Updated: 2026-10-08
-# Mirrors HKBank.list; assign DIRECT in the caller.
-# Matches bank-owned domains and verified bank-specific endpoints.
-# Scope excludes generic CDN, authentication, analytics, payment and cloud domains.
-# Some global bank domains (e.g. sc.com) are retained for compatibility.
+# Auto-generated from rules/sources/HKBank.txt — DO NOT EDIT DIRECTLY.
+# Target: Mihomo / Clash Meta classical (.yaml)
 payload:
+  # Hong Kong banking rules (Single Source of Truth)
+  # Matches bank-owned domains and verified bank-specific endpoints.
+  # Scope excludes generic CDN, authentication, analytics, payment and cloud domains.
+  # Some global bank domains (e.g. sc.com) are retained for compatibility.
 
   # ==================== Major / retail banks ====================
 

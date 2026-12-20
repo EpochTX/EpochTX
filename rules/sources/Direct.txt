@@ -1,0 +1,4 @@
+# Custom direct-routing overrides (Single Source of Truth)
+# Placed before application and generic overseas rules; bind to DIRECT / direct.
+
+DOMAIN-SUFFIX,trekmail.net

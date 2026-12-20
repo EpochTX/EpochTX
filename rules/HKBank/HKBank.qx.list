@@ -1,6 +1,6 @@
-# Hong Kong banking rules - Quantumult X
-# Updated: 2026-10-08
-# DIRECT policy embedded; force-policy=direct can also be set in [filter_remote].
+# Auto-generated from rules/sources/HKBank.txt — DO NOT EDIT DIRECTLY.
+# Target: Quantumult X (.qx.list, default policy=direct)
+# Hong Kong banking rules (Single Source of Truth)
 # Matches bank-owned domains and verified bank-specific endpoints.
 # Scope excludes generic CDN, authentication, analytics, payment and cloud domains.
 # Some global bank domains (e.g. sc.com) are retained for compatibility.

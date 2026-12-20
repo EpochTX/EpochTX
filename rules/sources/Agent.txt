@@ -1,0 +1,6 @@
+# Independent personal agent routing (Single Source of Truth)
+# Muse and Hark only; global challenges.cloudflare.com intentionally excluded to prevent Turnstile exit-IP mismatch.
+# Do not include generic meta.ai: shared by other Meta AI products.
+
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,hark.com

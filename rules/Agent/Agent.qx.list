@@ -1,5 +1,8 @@
-# Independent personal agent routing (Quantumult X)
-# 2026-12-20: Muse and Hark only; removed global challenges.cloudflare.com to avoid Turnstile exit-IP mismatch. Bind to policy Agent.
+# Auto-generated from rules/sources/Agent.txt — DO NOT EDIT DIRECTLY.
+# Target: Quantumult X (.qx.list, default policy=Agent)
+# Independent personal agent routing (Single Source of Truth)
+# Muse and Hark only; global challenges.cloudflare.com intentionally excluded to prevent Turnstile exit-IP mismatch.
 # Do not include generic meta.ai: shared by other Meta AI products.
+
 host-suffix,muse.ai,Agent
 host-suffix,hark.com,Agent

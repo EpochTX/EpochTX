@@ -1,9 +1,9 @@
-# AI unified routing rules
-# Source: EpochTX/EpochTX/rules/AI
-# Updated: 2026-12-20 (excluded shared Vultr ASN AS20473)
+# Auto-generated from rules/sources/AI.txt — DO NOT EDIT DIRECTLY.
+# Target: Surge / Loon / Shadowrocket (.list)
+# AI unified routing rules (Single Source of Truth)
 # International AI services only. Mainland China AI products intentionally excluded.
-# Includes blackmatrix7 OpenAI compatibility domains, keyword and exact IP-CIDR; excludes shared cloud ASNs.
-# Bind this ruleset to AI服务 in your proxy client.
+# Includes OpenAI official WorkOS login hosts and blackmatrix7 OpenAI compatibility rules;
+# excludes shared cloud ASNs (e.g. Vultr AS20473) and global challenges.cloudflare.com.
 
 # OpenAI / ChatGPT / Codex
 DOMAIN-SUFFIX,openai.com
@@ -23,6 +23,14 @@ DOMAIN,openaicomproductionae4b.blob.core.windows.net
 DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
 DOMAIN-SUFFIX,openaiapi-site.azureedge.net
 DOMAIN-SUFFIX,openaicom.imgix.net
+
+# OpenAI official network recommendations: WorkOS login hosts
+DOMAIN,cdn.workos.com
+DOMAIN,forwarder.workos.com
+DOMAIN,frontend-apps-multi-region.workos.com
+DOMAIN,images.workoscdn.com
+DOMAIN,setup.workos.com
+DOMAIN,workos.imgix.net
 
 # Anthropic / Claude
 DOMAIN-SUFFIX,anthropic.com
@@ -80,7 +88,7 @@ DOMAIN-SUFFIX,you.com
 DOMAIN-SUFFIX,phind.com
 DOMAIN-SUFFIX,felo.ai
 
-# Meta AI / Llama (Muse agent is now in rules/Agent)
+# Meta AI / Llama (Muse agent is in Agent)
 DOMAIN-SUFFIX,meta.ai
 DOMAIN,ai.meta.com
 DOMAIN,llama.meta.com

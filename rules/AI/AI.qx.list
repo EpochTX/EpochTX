@@ -1,7 +1,9 @@
-# AI unified routing rules - Quantumult X
-# Bind with force-policy=AI服务 in filter_remote
-# Updated: 2026-12-20 (excluded shared Vultr ASN AS20473)
-# International AI services only; no mainland China AI products.
+# Auto-generated from rules/sources/AI.txt — DO NOT EDIT DIRECTLY.
+# Target: Quantumult X (.qx.list, default policy=AI服务)
+# AI unified routing rules (Single Source of Truth)
+# International AI services only. Mainland China AI products intentionally excluded.
+# Includes OpenAI official WorkOS login hosts and blackmatrix7 OpenAI compatibility rules;
+# excludes shared cloud ASNs (e.g. Vultr AS20473) and global challenges.cloudflare.com.
 
 # OpenAI / ChatGPT / Codex
 host-suffix,openai.com,AI服务
@@ -21,6 +23,14 @@ host,openaicomproductionae4b.blob.core.windows.net,AI服务
 host,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,AI服务
 host-suffix,openaiapi-site.azureedge.net,AI服务
 host-suffix,openaicom.imgix.net,AI服务
+
+# OpenAI official network recommendations: WorkOS login hosts
+host,cdn.workos.com,AI服务
+host,forwarder.workos.com,AI服务
+host,frontend-apps-multi-region.workos.com,AI服务
+host,images.workoscdn.com,AI服务
+host,setup.workos.com,AI服务
+host,workos.imgix.net,AI服务
 
 # Anthropic / Claude
 host-suffix,anthropic.com,AI服务
@@ -78,7 +88,7 @@ host-suffix,you.com,AI服务
 host-suffix,phind.com,AI服务
 host-suffix,felo.ai,AI服务
 
-# Meta AI / Llama (Muse agent is now in rules/Agent)
+# Meta AI / Llama (Muse agent is in Agent)
 host-suffix,meta.ai,AI服务
 host,ai.meta.com,AI服务
 host,llama.meta.com,AI服务
@@ -175,7 +185,7 @@ host-suffix,gamma.app,AI服务
 host-suffix,napkin.ai,AI服务
 
 # blackmatrix7 OpenAI compatibility: 34 of 35 rules; 21 added here, excluding shared Vultr ASN AS20473.
-# Source: blackmatrix7/ios_rule_script rule/QuantumultX/OpenAI/OpenAI.list (2025-06-06)
+# Source: blackmatrix7/ios_rule_script rule/Surge/OpenAI/OpenAI.list (2025-06-06)
 host,browser-intake-datadoghq.com,AI服务
 host,static.cloudflareinsights.com,AI服务
 host-suffix,algolia.net,AI服务

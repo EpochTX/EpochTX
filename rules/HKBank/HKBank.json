@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "bochk01.etnet.com.hk",
+        "bochk02.etnet.com.hk",
+        "bochkapp01.etnet.com.hk",
+        "bochk.yundzh.com",
+        "saaszhhk.yundzh.com"
+      ],
+      "domain_suffix": [
+        "hsbc.com.hk",
+        "hk.hsbc.com",
+        "vam-hk.cloud1.vv1865.com",
+        "hangseng.com",
+        "hangseng.com.hk",
+        "hangsengbank.com.hk",
+        "bochk.com",
+        "boccc.com.hk",
+        "hkbea.com",
+        "sc.com",
+        "sc.com.hk",
+        "citibank.com.hk",
+        "dbs.com.hk",
+        "asia.ccb.com",
+        "icbcasia.com",
+        "bankcomm.com.hk",
+        "cncbinternational.com",
+        "cmbwinglungbank.com",
+        "ocbc.com.hk",
+        "ocbcwhhk.com",
+        "ncb.com.hk",
+        "chiyubank.com",
+        "chbank.com",
+        "dahsing.com",
+        "fubonbank.com.hk",
+        "publicbank.com.hk",
+        "shacombank.com.hk",
+        "bankofshanghai.com.hk",
+        "bodintl.com",
+        "taisangbank.com.hk",
+        "tybhk.com.hk",
+        "elebank.com",
+        "airstarbank.com",
+        "antbank.hk",
+        "fusionbank.com",
+        "livibank.com",
+        "mox.com",
+        "paob.com.hk",
+        "welab.bank",
+        "za.group",
+        "zainvest.group",
+        "zajourney.com",
+        "zaticdn.com"
+      ]
+    }
+  ]
+}

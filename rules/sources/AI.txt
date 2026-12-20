@@ -1,0 +1,207 @@
+# AI unified routing rules (Single Source of Truth)
+# International AI services only. Mainland China AI products intentionally excluded.
+# Includes OpenAI official WorkOS login hosts and blackmatrix7 OpenAI compatibility rules;
+# excludes shared cloud ASNs (e.g. Vultr AS20473) and global challenges.cloudflare.com.
+
+# OpenAI / ChatGPT / Codex
+DOMAIN-SUFFIX,openai.com
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,dotmail.com
+DOMAIN-SUFFIX,chatgpt.email
+DOMAIN-SUFFIX,chatgpt.site
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,oaistatsig.com
+DOMAIN-SUFFIX,chatgpt.livekit.cloud
+DOMAIN,cdn.openaimerge.com
+DOMAIN,openai-api.arkoselabs.com
+DOMAIN,chat.openai.com.cdn.cloudflare.net
+DOMAIN,production-openaicom-storage.azureedge.net
+DOMAIN,openaicomproductionae4b.blob.core.windows.net
+DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
+DOMAIN-SUFFIX,openaiapi-site.azureedge.net
+DOMAIN-SUFFIX,openaicom.imgix.net
+
+# OpenAI official network recommendations: WorkOS login hosts
+DOMAIN,cdn.workos.com
+DOMAIN,forwarder.workos.com
+DOMAIN,frontend-apps-multi-region.workos.com
+DOMAIN,images.workoscdn.com
+DOMAIN,setup.workos.com
+DOMAIN,workos.imgix.net
+
+# Anthropic / Claude
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claudeusercontent.com
+
+# Google Gemini / AI Studio / NotebookLM / Labs / Jules / Antigravity
+DOMAIN,gemini.google.com
+DOMAIN,bard.google.com
+DOMAIN,aistudio.google.com
+DOMAIN,ai.google.dev
+DOMAIN,makersuite.google.com
+DOMAIN,generativelanguage.googleapis.com
+DOMAIN,geller-pa.googleapis.com
+DOMAIN,alkalimakersuite-pa.clients6.google.com
+DOMAIN,proactivebackend-pa.googleapis.com
+DOMAIN,aisandbox-pa.googleapis.com
+DOMAIN,robinfrontend-pa.googleapis.com
+DOMAIN,aida.googleapis.com
+DOMAIN,antigravity-pa.googleapis.com
+DOMAIN,antigravity.googleapis.com
+DOMAIN,notebooklm.google.com
+DOMAIN,jules.google.com
+DOMAIN,stitch.withgoogle.com
+DOMAIN-SUFFIX,gemini.google
+DOMAIN-SUFFIX,generativeai.google
+DOMAIN-SUFFIX,labs.google
+DOMAIN-SUFFIX,notebooklm.google
+DOMAIN-SUFFIX,jules.google
+DOMAIN-SUFFIX,antigravity.google
+
+# Microsoft Copilot / GitHub Copilot / Designer
+DOMAIN,copilot.microsoft.com
+DOMAIN,copilot.cloud.microsoft
+DOMAIN,copilotstudio.microsoft.com
+DOMAIN,designer.microsoft.com
+DOMAIN,sydney.bing.com
+DOMAIN,copilot-proxy.githubusercontent.com
+DOMAIN,copilot-telemetry.githubusercontent.com
+DOMAIN-SUFFIX,githubcopilot.com
+
+# xAI / Grok
+DOMAIN-SUFFIX,x.ai
+DOMAIN-SUFFIX,grok.com
+DOMAIN,grok.x.com
+
+# AI search / assistant / personal agents
+DOMAIN-SUFFIX,ai.com
+DOMAIN-SUFFIX,perplexity.ai
+DOMAIN-SUFFIX,perplexity.com
+DOMAIN-SUFFIX,pplx.ai
+DOMAIN-SUFFIX,poe.com
+DOMAIN-SUFFIX,you.com
+DOMAIN-SUFFIX,phind.com
+DOMAIN-SUFFIX,felo.ai
+
+# Meta AI / Llama (Muse agent is in Agent)
+DOMAIN-SUFFIX,meta.ai
+DOMAIN,ai.meta.com
+DOMAIN,llama.meta.com
+DOMAIN-SUFFIX,llama.com
+
+# Mistral / Cohere
+DOMAIN-SUFFIX,mistral.ai
+DOMAIN-SUFFIX,cohere.com
+DOMAIN-SUFFIX,cohere.ai
+
+# Open model / inference / API platforms
+DOMAIN-SUFFIX,huggingface.co
+DOMAIN-SUFFIX,hf.co
+DOMAIN-SUFFIX,hf.space
+DOMAIN-SUFFIX,replicate.com
+DOMAIN-SUFFIX,replicate.delivery
+DOMAIN-SUFFIX,together.ai
+DOMAIN-SUFFIX,together.xyz
+DOMAIN-SUFFIX,fireworks.ai
+DOMAIN-SUFFIX,openrouter.ai
+DOMAIN-SUFFIX,groq.com
+DOMAIN-SUFFIX,groqcloud.com
+DOMAIN-SUFFIX,cerebras.ai
+DOMAIN-SUFFIX,fal.ai
+DOMAIN-SUFFIX,fal.run
+DOMAIN-SUFFIX,fal.media
+DOMAIN-SUFFIX,modal.com
+DOMAIN-SUFFIX,deepinfra.com
+DOMAIN-SUFFIX,baseten.co
+DOMAIN-SUFFIX,runpod.io
+DOMAIN-SUFFIX,novita.ai
+DOMAIN-SUFFIX,hyperbolic.xyz
+
+# AI coding / agents / app builders
+DOMAIN-SUFFIX,cursor.com
+DOMAIN-SUFFIX,cursor.sh
+DOMAIN-SUFFIX,cursor.so
+DOMAIN-SUFFIX,cursorapi.com
+DOMAIN-SUFFIX,windsurf.com
+DOMAIN-SUFFIX,codeium.com
+DOMAIN-SUFFIX,codeium.ai
+DOMAIN-SUFFIX,augmentcode.com
+DOMAIN-SUFFIX,devin.ai
+DOMAIN-SUFFIX,cognition.ai
+DOMAIN-SUFFIX,lovable.dev
+DOMAIN-SUFFIX,bolt.new
+DOMAIN-SUFFIX,v0.dev
+DOMAIN-SUFFIX,tabnine.com
+DOMAIN-SUFFIX,continue.dev
+DOMAIN-SUFFIX,aider.chat
+DOMAIN-SUFFIX,manus.im
+DOMAIN-SUFFIX,manus.ai
+DOMAIN-SUFFIX,genspark.ai
+
+# AI images / design / video / music / voice
+DOMAIN-SUFFIX,midjourney.com
+DOMAIN-SUFFIX,mj.run
+DOMAIN-SUFFIX,ideogram.ai
+DOMAIN-SUFFIX,leonardo.ai
+DOMAIN-SUFFIX,stability.ai
+DOMAIN-SUFFIX,dreamstudio.ai
+DOMAIN-SUFFIX,clipdrop.co
+DOMAIN-SUFFIX,civitai.com
+DOMAIN-SUFFIX,tensor.art
+DOMAIN-SUFFIX,krea.ai
+DOMAIN-SUFFIX,recraft.ai
+DOMAIN-SUFFIX,recraft.app
+DOMAIN-SUFFIX,magnific.ai
+DOMAIN-SUFFIX,meshy.ai
+DOMAIN-SUFFIX,runwayml.com
+DOMAIN-SUFFIX,runwayml.cloud
+DOMAIN-SUFFIX,pika.art
+DOMAIN-SUFFIX,lumalabs.ai
+DOMAIN-SUFFIX,luma.ai
+DOMAIN-SUFFIX,hedra.com
+DOMAIN-SUFFIX,heygen.com
+DOMAIN-SUFFIX,synthesia.io
+DOMAIN-SUFFIX,invideo.io
+DOMAIN-SUFFIX,suno.com
+DOMAIN-SUFFIX,suno.ai
+DOMAIN-SUFFIX,udio.com
+DOMAIN-SUFFIX,elevenlabs.io
+DOMAIN-SUFFIX,elevenlabs.com
+DOMAIN-SUFFIX,play.ht
+DOMAIN-SUFFIX,descript.com
+
+# AI research / academic search
+DOMAIN-SUFFIX,elicit.com
+DOMAIN-SUFFIX,consensus.app
+DOMAIN-SUFFIX,scispace.com
+DOMAIN-SUFFIX,andisearch.com
+DOMAIN-SUFFIX,komo.ai
+DOMAIN-SUFFIX,gamma.app
+DOMAIN-SUFFIX,napkin.ai
+
+# blackmatrix7 OpenAI compatibility: 34 of 35 rules; 21 added here, excluding shared Vultr ASN AS20473.
+# Source: blackmatrix7/ios_rule_script rule/Surge/OpenAI/OpenAI.list (2025-06-06)
+DOMAIN,browser-intake-datadoghq.com
+DOMAIN,static.cloudflareinsights.com
+DOMAIN-SUFFIX,algolia.net
+DOMAIN-SUFFIX,api.statsig.com
+DOMAIN-SUFFIX,auth0.com
+DOMAIN-SUFFIX,client-api.arkoselabs.com
+DOMAIN-SUFFIX,events.statsigapi.net
+DOMAIN-SUFFIX,featuregates.org
+DOMAIN-SUFFIX,host.livekit.cloud
+DOMAIN-SUFFIX,identrust.com
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercomcdn.com
+DOMAIN-SUFFIX,launchdarkly.com
+DOMAIN-SUFFIX,observeit.net
+DOMAIN-SUFFIX,segment.io
+DOMAIN-SUFFIX,sentry.io
+DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,turn.livekit.cloud
+DOMAIN-KEYWORD,openai
+IP-CIDR,24.199.123.28/32,no-resolve
+IP-CIDR,64.23.132.171/32,no-resolve

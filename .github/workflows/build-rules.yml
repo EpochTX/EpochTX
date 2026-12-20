@@ -1,0 +1,103 @@
+name: Build and validate SSOT rules
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'rules/**'
+      - 'tools/build_rules.py'
+      - 'tests/**'
+      - '.github/workflows/build-rules.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'rules/sources/**'
+      - 'tools/build_rules.py'
+      - 'tests/**'
+      - '.github/workflows/build-rules.yml'
+
+permissions: {}
+
+concurrency:
+  group: build-rules-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SING_BOX_VERSION: '1.14.10'
+  SING_BOX_SHA256: '735c69efe07748af75f29ab5cb6c75b233980cc8591cb8439b037e2d1d1d00ef'
+  MIHOMO_VERSION: '1.19.35'
+  MIHOMO_SHA256: '1230ba33f77f9da3a79583a4ebaacf12c4fb61884a4e9f178e96ced3f685f72a'
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: ${{ github.event_name != 'pull_request' }}
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Install verified sing-box and mihomo rule compilers
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/bin"
+
+          sb_tgz="sing-box-${SING_BOX_VERSION}-linux-amd64.tar.gz"
+          curl -fsSL --retry 3 -o "${RUNNER_TEMP}/${sb_tgz}" \
+            "https://github.com/SagerNet/sing-box/releases/download/v${SING_BOX_VERSION}/${sb_tgz}"
+          echo "${SING_BOX_SHA256}  ${RUNNER_TEMP}/${sb_tgz}" | sha256sum -c -
+          tar -xzf "${RUNNER_TEMP}/${sb_tgz}" -C "${RUNNER_TEMP}"
+          mv "${RUNNER_TEMP}/sing-box-${SING_BOX_VERSION}-linux-amd64/sing-box" "${RUNNER_TEMP}/bin/sing-box"
+          chmod +x "${RUNNER_TEMP}/bin/sing-box"
+
+          mh_gz="mihomo-linux-amd64-v${MIHOMO_VERSION}.gz"
+          curl -fsSL --retry 3 -o "${RUNNER_TEMP}/${mh_gz}" \
+            "https://github.com/MetaCubeX/mihomo/releases/download/v${MIHOMO_VERSION}/${mh_gz}"
+          echo "${MIHOMO_SHA256}  ${RUNNER_TEMP}/${mh_gz}" | sha256sum -c -
+          gzip -dc "${RUNNER_TEMP}/${mh_gz}" > "${RUNNER_TEMP}/bin/mihomo"
+          chmod +x "${RUNNER_TEMP}/bin/mihomo"
+
+          echo "${RUNNER_TEMP}/bin" >> "${GITHUB_PATH}"
+
+      - name: Verify SSOT outputs on pull request
+        if: github.event_name == 'pull_request'
+        run: python tools/build_rules.py --check --require-binaries
+
+      - name: Compile SSOT rules to all client formats
+        if: github.event_name != 'pull_request'
+        run: python tools/build_rules.py --require-binaries
+
+      - name: Run ruleset regression tests
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: Commit compiled rule outputs
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- rules/
+          if git diff --cached --quiet; then
+            echo 'Compiled rules unchanged'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(rules): rebuild multi-client outputs from SSOT sources'
+          if ! git push origin HEAD:main; then
+            if [ -f .git/shallow ]; then
+              git fetch --unshallow origin main || git fetch --depth=50 origin main
+            else
+              git fetch origin main
+            fi
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
