@@ -102,6 +102,19 @@ class SSOTRulesTest(unittest.TestCase):
         agent_rules = parse_published(RULES_ROOT / "Agent" / "Agent.list")
         self.assertEqual(agent_rules, [("DOMAIN-SUFFIX", "muse.ai"), ("DOMAIN-SUFFIX", "hark.com")])
 
+    def test_adsdk_exact_original_suffixes(self) -> None:
+        rules = parse_published(RULES_ROOT / "AdSDK" / "AdSDK.list")
+        self.assertEqual(rules, [
+            ("DOMAIN-SUFFIX", "applovin.com"),
+            ("DOMAIN-SUFFIX", "applvn.com"),
+            ("DOMAIN-SUFFIX", "smadex.com"),
+            ("DOMAIN-SUFFIX", "impression.link"),
+            ("DOMAIN-SUFFIX", "axon.ai"),
+            ("DOMAIN-SUFFIX", "appsflyer.com"),
+            ("DOMAIN-SUFFIX", "adjust.com"),
+            ("DOMAIN-SUFFIX", "sng.link"),
+        ])
+
     def test_compiler_guards_disallowed_and_lossy_rules(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "bad.txt"

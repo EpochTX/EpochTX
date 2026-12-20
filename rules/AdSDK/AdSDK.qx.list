@@ -1,0 +1,13 @@
+# Auto-generated from rules/sources/AdSDK.txt — DO NOT EDIT DIRECTLY.
+# Target: Quantumult X (.qx.list, default policy=reject)
+# Lightweight mobile ad SDK and attribution blocking. Only the eight original custom suffix rules.
+# Apply after explicit Direct/HKBank/Agent/AI routes and before generic routing.
+
+host-suffix,applovin.com,reject
+host-suffix,applvn.com,reject
+host-suffix,smadex.com,reject
+host-suffix,impression.link,reject
+host-suffix,axon.ai,reject
+host-suffix,appsflyer.com,reject
+host-suffix,adjust.com,reject
+host-suffix,sng.link,reject

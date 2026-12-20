@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "applovin.com",
+        "applvn.com",
+        "smadex.com",
+        "impression.link",
+        "axon.ai",
+        "appsflyer.com",
+        "adjust.com",
+        "sng.link"
+      ]
+    }
+  ]
+}

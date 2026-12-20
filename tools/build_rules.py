@@ -58,6 +58,7 @@ RULESETS: tuple[RulesetSpec, ...] = (
     RulesetSpec("Agent", qx_policy="Agent", build_mrs=True),
     RulesetSpec("HKBank", qx_policy="direct", build_mrs=True, legacy_lsr=True),
     RulesetSpec("Direct", qx_policy="direct", build_mrs=True),
+    RulesetSpec("AdSDK", qx_policy="reject", build_mrs=True),
 )
 
 

@@ -8,6 +8,7 @@
 | [Agent.txt](Agent.txt) | 2 | `.list`、`.yaml`、`.mrs`、`.qx.list`、`.json`、`.srs` | Muse / Hark 独立分流 |
 | [HKBank.txt](HKBank.txt) | 48 | `.list`、`.yaml`、`.mrs`、`.qx.list`、`.json`、`.srs`、`../HKBank.lsr` | 香港零售与数字银行直连规则 |
 | [Direct.txt](Direct.txt) | 1 | `.list`、`.yaml`、`.mrs`、`.qx.list`、`.json`、`.srs` | 自定义直连白名单（置于通用应用与境外规则之前） |
+| [AdSDK.txt](AdSDK.txt) | 8 | `.list`、`.yaml`、`.mrs`、`.qx.list`、`.json`、`.srs` | 仅原有 8 条广告 SDK / 归因域名后缀，独立轻量拦截，不引入大型广告库 |
 
 ## 校验约束
 - 禁止 `IP-ASN`（避免公有云共享 ASN 误匹配）。

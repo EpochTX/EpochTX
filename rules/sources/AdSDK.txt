@@ -1,0 +1,11 @@
+# Lightweight mobile ad SDK and attribution blocking. Only the eight original custom suffix rules.
+# Apply after explicit Direct/HKBank/Agent/AI routes and before generic routing.
+
+DOMAIN-SUFFIX,applovin.com
+DOMAIN-SUFFIX,applvn.com
+DOMAIN-SUFFIX,smadex.com
+DOMAIN-SUFFIX,impression.link
+DOMAIN-SUFFIX,axon.ai
+DOMAIN-SUFFIX,appsflyer.com
+DOMAIN-SUFFIX,adjust.com
+DOMAIN-SUFFIX,sng.link
