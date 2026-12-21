@@ -83,8 +83,54 @@ class SSOTRulesTest(unittest.TestCase):
 
     def test_ai_invariants(self) -> None:
         ai_rules = parse_published(RULES_ROOT / "AI" / "AI.list")
-        self.assertFalse(any(r[0] == "IP-ASN" and r[1] == "20473" for r in ai_rules))
-        self.assertFalse(any(len(r) > 1 and r[1] == "challenges.cloudflare.com" for r in ai_rules))
+        # AI is now strictly pure-domain so Mihomo compiles it losslessly to .mrs.
+        for r in ai_rules:
+            self.assertIn(r[0], ("DOMAIN", "DOMAIN-SUFFIX"), f"AI must stay pure-domain, got {r}")
+        disallowed_values = {
+            "20473",
+            "challenges.cloudflare.com",
+            "stripe.com",
+            "auth0.com",
+            "identrust.com",
+            "static.cloudflareinsights.com",
+            "sentry.io",
+            "intercom.io",
+            "intercomcdn.com",
+            "algolia.net",
+            "launchdarkly.com",
+            "segment.io",
+            "browser-intake-datadoghq.com",
+            "observeit.net",
+            "featuregates.org",
+            "api.statsig.com",
+            "events.statsigapi.net",
+            "client-api.arkoselabs.com",
+            "24.199.123.28/32",
+            "64.23.132.171/32",
+            "openai",
+        }
+        for r in ai_rules:
+            self.assertNotIn(r[1], disallowed_values, f"Disallowed/generic/stale rule in AI: {r}")
+        for required in (
+            ("DOMAIN-SUFFIX", "openai.com"),
+            ("DOMAIN-SUFFIX", "chatgpt.com"),
+            ("DOMAIN-SUFFIX", "sora.com"),
+            ("DOMAIN-SUFFIX", "oaistatsig.com"),
+            ("DOMAIN", "openai-api.arkoselabs.com"),
+            ("DOMAIN-SUFFIX", "chatgpt.livekit.cloud"),
+            ("DOMAIN-SUFFIX", "host.livekit.cloud"),
+            ("DOMAIN-SUFFIX", "turn.livekit.cloud"),
+            ("DOMAIN-SUFFIX", "ai.studio"),
+            ("DOMAIN-SUFFIX", "deepmind.google"),
+            ("DOMAIN", "labs.google.com"),
+            ("DOMAIN-SUFFIX", "flow.google"),
+            ("DOMAIN-SUFFIX", "mistral.com"),
+            ("DOMAIN-SUFFIX", "windsurf.ai"),
+            ("DOMAIN-SUFFIX", "kiro.dev"),
+            ("DOMAIN-SUFFIX", "opencode.ai"),
+            ("DOMAIN-SUFFIX", "ampcode.com"),
+        ):
+            self.assertIn(required, ai_rules)
         for workos in (
             "cdn.workos.com",
             "forwarder.workos.com",
@@ -94,9 +140,6 @@ class SSOTRulesTest(unittest.TestCase):
             "workos.imgix.net",
         ):
             self.assertIn(("DOMAIN", workos), ai_rules)
-        for r in ai_rules:
-            if r[0] in ("IP-CIDR", "IP-CIDR6"):
-                self.assertIn("no-resolve", [x.lower() for x in r[2:]])
 
     def test_agent_excludes_global_cloudflare_challenge(self) -> None:
         agent_rules = parse_published(RULES_ROOT / "Agent" / "Agent.list")
@@ -114,6 +157,36 @@ class SSOTRulesTest(unittest.TestCase):
             ("DOMAIN-SUFFIX", "adjust.com"),
             ("DOMAIN-SUFFIX", "sng.link"),
         ])
+
+    def test_steamcn_invariants(self) -> None:
+        rules = parse_published(RULES_ROOT / "SteamCN" / "SteamCN.list")
+        values = {r[1] for r in rules}
+        for required in (
+            ("DOMAIN-SUFFIX", "steamcontent.com"),
+            ("DOMAIN-SUFFIX", "steamserver.net"),
+            ("DOMAIN-SUFFIX", "steamchina.com"),
+            ("DOMAIN", "dl.steam.clngaa.com"),
+            ("DOMAIN", "st.dl.eccdnx.com"),
+        ):
+            self.assertIn(required, rules)
+        # Keep SNI-throttled community assets and CM control channel proxied under Steam.
+        self.assertNotIn("steamusercontent.com", values)
+        self.assertNotIn("cm.steampowered.com", values)
+
+    def test_onedrive_invariants(self) -> None:
+        rules = parse_published(RULES_ROOT / "OneDrive" / "OneDrive.list")
+        values = {r[1] for r in rules}
+        for required in (
+            ("DOMAIN-SUFFIX", "1drv.ms"),
+            ("DOMAIN-SUFFIX", "1drv.com"),
+            ("DOMAIN-SUFFIX", "onedrive.live.com"),
+            ("DOMAIN-SUFFIX", "onedrive.com"),
+            ("DOMAIN-SUFFIX", "livefilestore.com"),
+            ("DOMAIN-SUFFIX", "sharepoint.com"),
+        ):
+            self.assertIn(required, rules)
+        # Mainland China 21Vianet SharePoint must remain DIRECT under Microsoft.
+        self.assertNotIn("sharepoint.cn", values)
 
     def test_compiler_guards_disallowed_and_lossy_rules(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

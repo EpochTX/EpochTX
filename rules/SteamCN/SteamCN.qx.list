@@ -1,0 +1,32 @@
+# Auto-generated from rules/sources/SteamCN.txt — DO NOT EDIT DIRECTLY.
+# Target: Quantumult X (.qx.list, default policy=direct)
+# Steam Mainland China download CDN & Steam China direct routing (Single Source of Truth)
+# Place directly before generic Steam proxy rules and bind to DIRECT / direct.
+# Intentionally excludes steamusercontent.com (community avatars/workshop often SNI-throttled)
+# and cm.steampowered.com (Steam CM login/friends control channel), keeping them proxied via Steam.
+
+# Core Steam game-download CDNs & Steam China
+host-suffix,steamcontent.com,direct
+host-suffix,steamserver.net,direct
+host-suffix,steamchina.com,direct
+
+# Mainland China ISP / Alibaba / Tencent / Wangsu / Kingsoft CDN endpoints
+host,dl.steam.clngaa.com,direct
+host,dl.steam.ksyna.com,direct
+host,st.dl.bscstorage.net,direct
+host,st.dl.eccdnx.com,direct
+host,st.dl.pinyuncloud.com,direct
+host,steampipe.steamcontent.tnkjmec.com,direct
+host,steampowered.com.8686c.com,direct
+host,steamstatic.com.8686c.com,direct
+host,xz.pphimalayanrt.com,direct
+host,client-update.queniuqe.com,direct
+host,lv.queniujq.cn,direct
+host,gstore.val.manlaxy.com,direct
+
+# Perfect World China Valve game servers
+host-suffix,csgo.com.cn,direct
+host-suffix,csgo.wmsj.cn,direct
+host-suffix,dota2.com.cn,direct
+host-suffix,dota2.wmsj.cn,direct
+host-suffix,wmsjsteam.com,direct

@@ -1,0 +1,30 @@
+# Steam Mainland China download CDN & Steam China direct routing (Single Source of Truth)
+# Place directly before generic Steam proxy rules and bind to DIRECT / direct.
+# Intentionally excludes steamusercontent.com (community avatars/workshop often SNI-throttled)
+# and cm.steampowered.com (Steam CM login/friends control channel), keeping them proxied via Steam.
+
+# Core Steam game-download CDNs & Steam China
+DOMAIN-SUFFIX,steamcontent.com
+DOMAIN-SUFFIX,steamserver.net
+DOMAIN-SUFFIX,steamchina.com
+
+# Mainland China ISP / Alibaba / Tencent / Wangsu / Kingsoft CDN endpoints
+DOMAIN,dl.steam.clngaa.com
+DOMAIN,dl.steam.ksyna.com
+DOMAIN,st.dl.bscstorage.net
+DOMAIN,st.dl.eccdnx.com
+DOMAIN,st.dl.pinyuncloud.com
+DOMAIN,steampipe.steamcontent.tnkjmec.com
+DOMAIN,steampowered.com.8686c.com
+DOMAIN,steamstatic.com.8686c.com
+DOMAIN,xz.pphimalayanrt.com
+DOMAIN,client-update.queniuqe.com
+DOMAIN,lv.queniujq.cn
+DOMAIN,gstore.val.manlaxy.com
+
+# Perfect World China Valve game servers
+DOMAIN-SUFFIX,csgo.com.cn
+DOMAIN-SUFFIX,csgo.wmsj.cn
+DOMAIN-SUFFIX,dota2.com.cn
+DOMAIN-SUFFIX,dota2.wmsj.cn
+DOMAIN-SUFFIX,wmsjsteam.com

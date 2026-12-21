@@ -54,11 +54,13 @@ class RulesetSpec:
 
 
 RULESETS: tuple[RulesetSpec, ...] = (
-    RulesetSpec("AI", qx_policy="AI服务", build_mrs=False),
+    RulesetSpec("AI", qx_policy="AI服务", build_mrs=True),
     RulesetSpec("Agent", qx_policy="Agent", build_mrs=True),
     RulesetSpec("HKBank", qx_policy="direct", build_mrs=True, legacy_lsr=True),
     RulesetSpec("Direct", qx_policy="direct", build_mrs=True),
     RulesetSpec("AdSDK", qx_policy="reject", build_mrs=True),
+    RulesetSpec("SteamCN", qx_policy="direct", build_mrs=True),
+    RulesetSpec("OneDrive", qx_policy="proxy", build_mrs=True),
 )
 
 

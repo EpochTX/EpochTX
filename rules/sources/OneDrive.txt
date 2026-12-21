@@ -1,0 +1,23 @@
+# International OneDrive & SharePoint proxy routing (Single Source of Truth)
+# Place directly before generic Microsoft (DIRECT) rules and bind to 节点选择 / proxy.
+# Intentionally excludes sharepoint.cn (21Vianet Mainland China Office 365), which stays DIRECT under Microsoft.
+
+DOMAIN-SUFFIX,1drv.ms
+DOMAIN-SUFFIX,1drv.com
+DOMAIN-SUFFIX,onedrive.live.com
+DOMAIN-SUFFIX,onedrive.com
+DOMAIN-SUFFIX,onedrive.co
+DOMAIN-SUFFIX,onedrive.co.uk
+DOMAIN-SUFFIX,onedrive.eu
+DOMAIN-SUFFIX,onedrive.net
+DOMAIN-SUFFIX,onedrive.org
+DOMAIN-SUFFIX,livefilestore.com
+DOMAIN-SUFFIX,microsoftpersonalcontent.com
+DOMAIN-SUFFIX,oneclient.sfx.ms
+DOMAIN-SUFFIX,photos.live.com
+DOMAIN-SUFFIX,skydrive.wns.windows.com
+DOMAIN-SUFFIX,spoprod-a.akamaihd.net
+DOMAIN-SUFFIX,storage.live.com
+DOMAIN-SUFFIX,storage.msn.com
+DOMAIN-SUFFIX,sharepoint.com
+DOMAIN-SUFFIX,sharepointonline.com

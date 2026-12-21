@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "1drv.ms",
+        "1drv.com",
+        "onedrive.live.com",
+        "onedrive.com",
+        "onedrive.co",
+        "onedrive.co.uk",
+        "onedrive.eu",
+        "onedrive.net",
+        "onedrive.org",
+        "livefilestore.com",
+        "microsoftpersonalcontent.com",
+        "oneclient.sfx.ms",
+        "photos.live.com",
+        "skydrive.wns.windows.com",
+        "spoprod-a.akamaihd.net",
+        "storage.live.com",
+        "storage.msn.com",
+        "sharepoint.com",
+        "sharepointonline.com"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Auto-generated from rules/sources/OneDrive.txt — DO NOT EDIT DIRECTLY.
+# Target: Quantumult X (.qx.list, default policy=proxy)
+# International OneDrive & SharePoint proxy routing (Single Source of Truth)
+# Place directly before generic Microsoft (DIRECT) rules and bind to 节点选择 / proxy.
+# Intentionally excludes sharepoint.cn (21Vianet Mainland China Office 365), which stays DIRECT under Microsoft.
+
+host-suffix,1drv.ms,proxy
+host-suffix,1drv.com,proxy
+host-suffix,onedrive.live.com,proxy
+host-suffix,onedrive.com,proxy
+host-suffix,onedrive.co,proxy
+host-suffix,onedrive.co.uk,proxy
+host-suffix,onedrive.eu,proxy
+host-suffix,onedrive.net,proxy
+host-suffix,onedrive.org,proxy
+host-suffix,livefilestore.com,proxy
+host-suffix,microsoftpersonalcontent.com,proxy
+host-suffix,oneclient.sfx.ms,proxy
+host-suffix,photos.live.com,proxy
+host-suffix,skydrive.wns.windows.com,proxy
+host-suffix,spoprod-a.akamaihd.net,proxy
+host-suffix,storage.live.com,proxy
+host-suffix,storage.msn.com,proxy
+host-suffix,sharepoint.com,proxy
+host-suffix,sharepointonline.com,proxy

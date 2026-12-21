@@ -2,12 +2,15 @@
 # Target: Quantumult X (.qx.list, default policy=AI服务)
 # AI unified routing rules (Single Source of Truth)
 # International AI services only. Mainland China AI products intentionally excluded.
-# Includes OpenAI official WorkOS login hosts and blackmatrix7 OpenAI compatibility rules;
-# excludes shared cloud ASNs (e.g. Vultr AS20473) and global challenges.cloudflare.com.
+# Pure-domain rule-set (compiles losslessly to Mihomo .mrs and sing-box .srs).
+# Includes OpenAI official WorkOS login hosts and LiveKit voice endpoints;
+# excludes generic third-party SaaS (Stripe/Auth0/Sentry/Intercom/Algolia/IdenTrust/CloudflareInsights/etc.),
+# stale DigitalOcean IPs, shared cloud ASNs (e.g. Vultr AS20473), and global challenges.cloudflare.com.
 
-# OpenAI / ChatGPT / Codex
+# OpenAI / ChatGPT / Codex / Sora
 host-suffix,openai.com,AI服务
 host-suffix,chatgpt.com,AI服务
+host-suffix,sora.com,AI服务
 host-suffix,dotmail.com,AI服务
 host-suffix,chatgpt.email,AI服务
 host-suffix,chatgpt.site,AI服务
@@ -15,6 +18,8 @@ host-suffix,oaistatic.com,AI服务
 host-suffix,oaiusercontent.com,AI服务
 host-suffix,oaistatsig.com,AI服务
 host-suffix,chatgpt.livekit.cloud,AI服务
+host-suffix,host.livekit.cloud,AI服务
+host-suffix,turn.livekit.cloud,AI服务
 host,cdn.openaimerge.com,AI服务
 host,openai-api.arkoselabs.com,AI服务
 host,chat.openai.com.cdn.cloudflare.net,AI服务
@@ -38,7 +43,7 @@ host-suffix,claude.ai,AI服务
 host-suffix,claude.com,AI服务
 host-suffix,claudeusercontent.com,AI服务
 
-# Google Gemini / AI Studio / NotebookLM / Labs / Jules / Antigravity
+# Google Gemini / AI Studio / DeepMind / NotebookLM / Labs / Flow / Jules / Antigravity
 host,gemini.google.com,AI服务
 host,bard.google.com,AI服务
 host,aistudio.google.com,AI服务
@@ -55,7 +60,11 @@ host,antigravity-pa.googleapis.com,AI服务
 host,antigravity.googleapis.com,AI服务
 host,notebooklm.google.com,AI服务
 host,jules.google.com,AI服务
+host,labs.google.com,AI服务
 host,stitch.withgoogle.com,AI服务
+host-suffix,ai.studio,AI服务
+host-suffix,deepmind.google,AI服务
+host-suffix,flow.google,AI服务
 host-suffix,gemini.google,AI服务
 host-suffix,generativeai.google,AI服务
 host-suffix,labs.google,AI服务
@@ -96,6 +105,7 @@ host-suffix,llama.com,AI服务
 
 # Mistral / Cohere
 host-suffix,mistral.ai,AI服务
+host-suffix,mistral.com,AI服务
 host-suffix,cohere.com,AI服务
 host-suffix,cohere.ai,AI服务
 
@@ -128,6 +138,7 @@ host-suffix,cursor.sh,AI服务
 host-suffix,cursor.so,AI服务
 host-suffix,cursorapi.com,AI服务
 host-suffix,windsurf.com,AI服务
+host-suffix,windsurf.ai,AI服务
 host-suffix,codeium.com,AI服务
 host-suffix,codeium.ai,AI服务
 host-suffix,augmentcode.com,AI服务
@@ -139,6 +150,9 @@ host-suffix,v0.dev,AI服务
 host-suffix,tabnine.com,AI服务
 host-suffix,continue.dev,AI服务
 host-suffix,aider.chat,AI服务
+host-suffix,kiro.dev,AI服务
+host-suffix,opencode.ai,AI服务
+host-suffix,ampcode.com,AI服务
 host-suffix,manus.im,AI服务
 host-suffix,manus.ai,AI服务
 host-suffix,genspark.ai,AI服务
@@ -183,27 +197,3 @@ host-suffix,andisearch.com,AI服务
 host-suffix,komo.ai,AI服务
 host-suffix,gamma.app,AI服务
 host-suffix,napkin.ai,AI服务
-
-# blackmatrix7 OpenAI compatibility: 34 of 35 rules; 21 added here, excluding shared Vultr ASN AS20473.
-# Source: blackmatrix7/ios_rule_script rule/Surge/OpenAI/OpenAI.list (2025-06-06)
-host,browser-intake-datadoghq.com,AI服务
-host,static.cloudflareinsights.com,AI服务
-host-suffix,algolia.net,AI服务
-host-suffix,api.statsig.com,AI服务
-host-suffix,auth0.com,AI服务
-host-suffix,client-api.arkoselabs.com,AI服务
-host-suffix,events.statsigapi.net,AI服务
-host-suffix,featuregates.org,AI服务
-host-suffix,host.livekit.cloud,AI服务
-host-suffix,identrust.com,AI服务
-host-suffix,intercom.io,AI服务
-host-suffix,intercomcdn.com,AI服务
-host-suffix,launchdarkly.com,AI服务
-host-suffix,observeit.net,AI服务
-host-suffix,segment.io,AI服务
-host-suffix,sentry.io,AI服务
-host-suffix,stripe.com,AI服务
-host-suffix,turn.livekit.cloud,AI服务
-host-keyword,openai,AI服务
-ip-cidr,24.199.123.28/32,AI服务,no-resolve
-ip-cidr,64.23.132.171/32,AI服务,no-resolve

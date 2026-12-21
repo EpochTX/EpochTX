@@ -2,12 +2,15 @@
 # Target: Surge / Loon / Shadowrocket (.list)
 # AI unified routing rules (Single Source of Truth)
 # International AI services only. Mainland China AI products intentionally excluded.
-# Includes OpenAI official WorkOS login hosts and blackmatrix7 OpenAI compatibility rules;
-# excludes shared cloud ASNs (e.g. Vultr AS20473) and global challenges.cloudflare.com.
+# Pure-domain rule-set (compiles losslessly to Mihomo .mrs and sing-box .srs).
+# Includes OpenAI official WorkOS login hosts and LiveKit voice endpoints;
+# excludes generic third-party SaaS (Stripe/Auth0/Sentry/Intercom/Algolia/IdenTrust/CloudflareInsights/etc.),
+# stale DigitalOcean IPs, shared cloud ASNs (e.g. Vultr AS20473), and global challenges.cloudflare.com.
 
-# OpenAI / ChatGPT / Codex
+# OpenAI / ChatGPT / Codex / Sora
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,sora.com
 DOMAIN-SUFFIX,dotmail.com
 DOMAIN-SUFFIX,chatgpt.email
 DOMAIN-SUFFIX,chatgpt.site
@@ -15,6 +18,8 @@ DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,oaiusercontent.com
 DOMAIN-SUFFIX,oaistatsig.com
 DOMAIN-SUFFIX,chatgpt.livekit.cloud
+DOMAIN-SUFFIX,host.livekit.cloud
+DOMAIN-SUFFIX,turn.livekit.cloud
 DOMAIN,cdn.openaimerge.com
 DOMAIN,openai-api.arkoselabs.com
 DOMAIN,chat.openai.com.cdn.cloudflare.net
@@ -38,7 +43,7 @@ DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,claudeusercontent.com
 
-# Google Gemini / AI Studio / NotebookLM / Labs / Jules / Antigravity
+# Google Gemini / AI Studio / DeepMind / NotebookLM / Labs / Flow / Jules / Antigravity
 DOMAIN,gemini.google.com
 DOMAIN,bard.google.com
 DOMAIN,aistudio.google.com
@@ -55,7 +60,11 @@ DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
 DOMAIN,notebooklm.google.com
 DOMAIN,jules.google.com
+DOMAIN,labs.google.com
 DOMAIN,stitch.withgoogle.com
+DOMAIN-SUFFIX,ai.studio
+DOMAIN-SUFFIX,deepmind.google
+DOMAIN-SUFFIX,flow.google
 DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,labs.google
@@ -96,6 +105,7 @@ DOMAIN-SUFFIX,llama.com
 
 # Mistral / Cohere
 DOMAIN-SUFFIX,mistral.ai
+DOMAIN-SUFFIX,mistral.com
 DOMAIN-SUFFIX,cohere.com
 DOMAIN-SUFFIX,cohere.ai
 
@@ -128,6 +138,7 @@ DOMAIN-SUFFIX,cursor.sh
 DOMAIN-SUFFIX,cursor.so
 DOMAIN-SUFFIX,cursorapi.com
 DOMAIN-SUFFIX,windsurf.com
+DOMAIN-SUFFIX,windsurf.ai
 DOMAIN-SUFFIX,codeium.com
 DOMAIN-SUFFIX,codeium.ai
 DOMAIN-SUFFIX,augmentcode.com
@@ -139,6 +150,9 @@ DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,tabnine.com
 DOMAIN-SUFFIX,continue.dev
 DOMAIN-SUFFIX,aider.chat
+DOMAIN-SUFFIX,kiro.dev
+DOMAIN-SUFFIX,opencode.ai
+DOMAIN-SUFFIX,ampcode.com
 DOMAIN-SUFFIX,manus.im
 DOMAIN-SUFFIX,manus.ai
 DOMAIN-SUFFIX,genspark.ai
@@ -183,27 +197,3 @@ DOMAIN-SUFFIX,andisearch.com
 DOMAIN-SUFFIX,komo.ai
 DOMAIN-SUFFIX,gamma.app
 DOMAIN-SUFFIX,napkin.ai
-
-# blackmatrix7 OpenAI compatibility: 34 of 35 rules; 21 added here, excluding shared Vultr ASN AS20473.
-# Source: blackmatrix7/ios_rule_script rule/Surge/OpenAI/OpenAI.list (2025-06-06)
-DOMAIN,browser-intake-datadoghq.com
-DOMAIN,static.cloudflareinsights.com
-DOMAIN-SUFFIX,algolia.net
-DOMAIN-SUFFIX,api.statsig.com
-DOMAIN-SUFFIX,auth0.com
-DOMAIN-SUFFIX,client-api.arkoselabs.com
-DOMAIN-SUFFIX,events.statsigapi.net
-DOMAIN-SUFFIX,featuregates.org
-DOMAIN-SUFFIX,host.livekit.cloud
-DOMAIN-SUFFIX,identrust.com
-DOMAIN-SUFFIX,intercom.io
-DOMAIN-SUFFIX,intercomcdn.com
-DOMAIN-SUFFIX,launchdarkly.com
-DOMAIN-SUFFIX,observeit.net
-DOMAIN-SUFFIX,segment.io
-DOMAIN-SUFFIX,sentry.io
-DOMAIN-SUFFIX,stripe.com
-DOMAIN-SUFFIX,turn.livekit.cloud
-DOMAIN-KEYWORD,openai
-IP-CIDR,24.199.123.28/32,no-resolve
-IP-CIDR,64.23.132.171/32,no-resolve
