@@ -2,9 +2,14 @@
   "version": 2,
   "rules": [
     {
+      "domain": [
+        "hatch-api.meta.ai",
+        "agent.meta.ai"
+      ],
       "domain_suffix": [
         "muse.ai",
-        "hark.com"
+        "hark.com",
+        "metaaivm.com"
       ]
     }
   ]

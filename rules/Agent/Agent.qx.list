@@ -6,3 +6,6 @@
 
 host-suffix,muse.ai,Agent
 host-suffix,hark.com,Agent
+host-suffix,metaaivm.com,Agent
+host,hatch-api.meta.ai,Agent
+host,agent.meta.ai,Agent
