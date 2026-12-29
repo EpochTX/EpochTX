@@ -4,12 +4,17 @@
     {
       "domain": [
         "hatch-api.meta.ai",
-        "agent.meta.ai"
+        "agent.meta.ai",
+        "auth.meta.com",
+        "meta.graph.meta.com",
+        "edge-metaclaw.c10r.facebook.com",
+        "edge-metaclaw-http.c10r.facebook.com"
       ],
       "domain_suffix": [
         "muse.ai",
         "hark.com",
-        "metaaivm.com"
+        "metaaivm.com",
+        "metaaiusercontent.com"
       ]
     }
   ]

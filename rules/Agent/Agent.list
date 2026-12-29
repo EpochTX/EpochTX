@@ -2,10 +2,15 @@
 # Target: Surge / Loon / Shadowrocket (.list)
 # Independent personal agent routing (Single Source of Truth)
 # Muse and Hark only; global challenges.cloudflare.com intentionally excluded to prevent Turnstile exit-IP mismatch.
-# Do not include generic meta.ai: shared by other Meta AI products.
+# Include narrowly scoped Meta authentication, VM edge and content dependencies; exclude broad Meta social domains.
 
 DOMAIN-SUFFIX,muse.ai
 DOMAIN-SUFFIX,hark.com
 DOMAIN-SUFFIX,metaaivm.com
 DOMAIN,hatch-api.meta.ai
 DOMAIN,agent.meta.ai
+DOMAIN,auth.meta.com
+DOMAIN,meta.graph.meta.com
+DOMAIN,edge-metaclaw.c10r.facebook.com
+DOMAIN,edge-metaclaw-http.c10r.facebook.com
+DOMAIN-SUFFIX,metaaiusercontent.com

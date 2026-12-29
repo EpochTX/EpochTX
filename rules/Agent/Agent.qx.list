@@ -2,10 +2,15 @@
 # Target: Quantumult X (.qx.list, default policy=Agent)
 # Independent personal agent routing (Single Source of Truth)
 # Muse and Hark only; global challenges.cloudflare.com intentionally excluded to prevent Turnstile exit-IP mismatch.
-# Do not include generic meta.ai: shared by other Meta AI products.
+# Include narrowly scoped Meta authentication, VM edge and content dependencies; exclude broad Meta social domains.
 
 host-suffix,muse.ai,Agent
 host-suffix,hark.com,Agent
 host-suffix,metaaivm.com,Agent
 host,hatch-api.meta.ai,Agent
 host,agent.meta.ai,Agent
+host,auth.meta.com,Agent
+host,meta.graph.meta.com,Agent
+host,edge-metaclaw.c10r.facebook.com,Agent
+host,edge-metaclaw-http.c10r.facebook.com,Agent
+host-suffix,metaaiusercontent.com,Agent
