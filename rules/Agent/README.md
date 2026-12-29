@@ -1,9 +1,14 @@
 # Agent 独立分流（Muse + Hark）
 
-**策略组名称：`Agent`（首字母大写）。** 自 2026-10-23 起把 Muse 和 Hark 从其他 AI 服务分开选择代理出口（共 **2 条**规则）：
+**策略组名称：`Agent`（首字母大写）。** 自 2026-10-23 起把 Muse 和 Hark 从其他 AI 服务分开选择代理出口（共 **5 条**规则）：
 
 - `DOMAIN-SUFFIX,muse.ai`：Muse 个人 Agent
 - `DOMAIN-SUFFIX,hark.com`：Hark AI
+- `DOMAIN-SUFFIX,metaaivm.com`：Muse 虚拟机动态子域名及 Hatch WebSocket 网关
+- `DOMAIN,hatch-api.meta.ai`：Muse 登录与认证 API
+- `DOMAIN,agent.meta.ai`：Muse 入口与跳转
+
+2026-12-29 补齐 Muse 专属连接域名；保留 Agent 在泛 AI 规则之前的匹配顺序。
 
 **2026-12-20 调整**：已移除此前全局劫持的 `challenges.cloudflare.com`。Cloudflare Turnstile / Managed Challenge 会将 `cf_clearance` 与出口 IP 绑定，将其强制绑定到小众 `Agent` 组容易与主页面（`AI服务` / `节点选择`）形成跨出口 IP 分裂并触发无限验证循环；移除后交由客户端常规境外分流（`节点选择`）处理。
 

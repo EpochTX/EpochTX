@@ -143,7 +143,13 @@ class SSOTRulesTest(unittest.TestCase):
 
     def test_agent_excludes_global_cloudflare_challenge(self) -> None:
         agent_rules = parse_published(RULES_ROOT / "Agent" / "Agent.list")
-        self.assertEqual(agent_rules, [("DOMAIN-SUFFIX", "muse.ai"), ("DOMAIN-SUFFIX", "hark.com")])
+        self.assertEqual(agent_rules, [
+            ("DOMAIN-SUFFIX", "muse.ai"),
+            ("DOMAIN-SUFFIX", "hark.com"),
+            ("DOMAIN-SUFFIX", "metaaivm.com"),
+            ("DOMAIN", "hatch-api.meta.ai"),
+            ("DOMAIN", "agent.meta.ai"),
+        ])
 
     def test_adsdk_exact_original_suffixes(self) -> None:
         rules = parse_published(RULES_ROOT / "AdSDK" / "AdSDK.list")

@@ -4,3 +4,6 @@
 
 DOMAIN-SUFFIX,muse.ai
 DOMAIN-SUFFIX,hark.com
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN,hatch-api.meta.ai
+DOMAIN,agent.meta.ai
