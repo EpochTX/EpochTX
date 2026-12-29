@@ -54,4 +54,4 @@ Quantumult X `[filter_remote]`：`https://raw.githubusercontent.com/EpochTX/Epoc
 
 ## Agent 独立策略（2026-10-23 / 2026-12-20）
 
-已把 `muse.ai` 从本 AI 综合规则分离至 [`../Agent`](../Agent/README.md)，并为 Hark 收录 `hark.com`；两者统一绑定客户端独立的 `Agent` 策略组。2026-12-20 起不再在 `Agent` 中全局劫持 `challenges.cloudflare.com`，避免与 `AI服务` / `节点选择` 产生出口 IP 分裂。`meta.ai`、`ai.meta.com` 是 Meta 通用服务，仍保留在 AI 规则；2026-12-29 将 Muse 专属 `metaaivm.com`、`hatch-api.meta.ai`、`agent.meta.ai` 补入 Agent，并由优先匹配的 Agent 规则处理，避免误伤非 Muse 流量。
+已把 `muse.ai` 从本 AI 综合规则分离至 [`../Agent`](../Agent/README.md)，并为 Hark 收录 `hark.com`；两者统一绑定客户端独立的 `Agent` 策略组。2026-12-20 起不再在 `Agent` 中全局劫持 `challenges.cloudflare.com`，避免与 `AI服务` / `节点选择` 产生出口 IP 分裂。`meta.ai`、`ai.meta.com` 是 Meta 通用服务，仍保留在 AI 规则；2026-12-29 将 Muse 专属 `metaaivm.com`、`hatch-api.meta.ai`、`agent.meta.ai` 补入 Agent，并补充精确认证、Graph、VM 边缘网关与 `metaaiusercontent.com` 内容域，由优先匹配的 Agent 规则处理。共享认证及内容请求也可能命中 Agent；不扩大到整个 Meta / Facebook 社交域。

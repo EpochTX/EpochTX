@@ -149,6 +149,11 @@ class SSOTRulesTest(unittest.TestCase):
             ("DOMAIN-SUFFIX", "metaaivm.com"),
             ("DOMAIN", "hatch-api.meta.ai"),
             ("DOMAIN", "agent.meta.ai"),
+            ("DOMAIN", "auth.meta.com"),
+            ("DOMAIN", "meta.graph.meta.com"),
+            ("DOMAIN", "edge-metaclaw.c10r.facebook.com"),
+            ("DOMAIN", "edge-metaclaw-http.c10r.facebook.com"),
+            ("DOMAIN-SUFFIX", "metaaiusercontent.com"),
         ])
 
     def test_adsdk_exact_original_suffixes(self) -> None:
